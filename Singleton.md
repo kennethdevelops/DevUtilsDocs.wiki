@@ -2,27 +2,6 @@
 
 `Singleton<T>` is an abstract class used to implement the Singleton pattern. Singleton ensures that a class has only one instance during the application's lifecycle, providing a global point of access to this instance.
 
-## Definition
-
-```csharp
-public abstract class Singleton<T> where T : Singleton<T>, new (){
-        
-    private static T _instance;
-
-    public static T Instance {
-        get {
-            if (_instance != null) return _instance;
-                
-            _instance = new T();
-            _instance.Init();
-
-            return _instance;
-        }
-    }
-
-    protected abstract void Init();
-}
-```
 
 ## Remarks
 
