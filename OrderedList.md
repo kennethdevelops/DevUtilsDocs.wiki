@@ -191,7 +191,6 @@ public static OrderedList<T> operator - (OrderedList<T> list, OrderedElement<T> 
 **Parameters**
 
 - `list`: The ordered list.
-````markdown
 - `element`: The ordered element to remove.
 
 **Returns**
