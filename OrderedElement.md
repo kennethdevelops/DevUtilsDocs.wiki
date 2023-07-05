@@ -1,6 +1,8 @@
 
 The `OrderedElement<T>` class encapsulates an element within an ordered collection and associates it with an ordering value. The order of an element can be explicitly set during its creation, allowing the containing list or set to arrange its elements based on these assigned order values. This could be particularly beneficial in situations where individual items of a collection carry inherent priority or sequence value, impacting the way they are processed or presented. The type of the encapsulated element is generic, making this a versatile solution for ordered collections containing diverse types of objects.
 
+This class is primarily used by the [OrderedList<T>](https://github.com/kennethdevelops/CodersToolkitDocs/wiki/OrderedList) but you could use it on your own.
+
 ## Properties
 
 ### `order`
