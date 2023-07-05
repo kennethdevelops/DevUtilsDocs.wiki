@@ -6,91 +6,38 @@ A Singleton MonoBehaviour (MonoSingleton) provides a globally accessible instanc
 
 ## Properties
 
-### DoNotDestroyOnLoad
+### protected virtual bool `DoNotDestroyOnLoad`
 
 Override this property to set whether this singleton should be destroyed when a new scene is loaded.
 
-```csharp
-protected virtual bool DoNotDestroyOnLoad { get; } = true;
-```
-
-### ApplicationQuitting
+### public static bool `ApplicationQuitting`
 
 A flag set to true when the application is quitting. Used to avoid creating new instances.
 
-```csharp
-public static bool ApplicationQuitting { get; private set; }
-```
-
-### Instance
+### public static T `Instance`
 
 Gets the instance of the singleton. Creates a new GameObject and adds the singleton instance as a component if it wasn't previously set.
 
-```csharp
-public static T Instance {
-    get {
-        if (_instance != null) return _instance;
-        if (ApplicationQuitting) return null;
 
-        var go = new GameObject(typeof(T).Name);
-        _instance = go.AddComponent<T>();
-        _instance.Init();
-
-        if (_instance.DoNotDestroyOnLoad) DontDestroyOnLoad(go);
-
-        return _instance;
-    }
-
-    protected set { _instance = value; }
-}
-```
 
 ## Methods
 
-### Init()
+### protected abstract void  `Init()`
 
 This method is called when the Singleton instance is created. Override it to add initialization logic.
 
-```csharp
-protected abstract void Init();
-```
-
-### SetInstanceIfNull(T instance)
+### protected bool `SetInstanceIfNull(T instance)`
 
 Sets the Instance if it was null. Returns whether the Instance was set. The method also calls `Init()` and if `DoNotDestroyOnLoad` is true, prevents the gameObject from being destroyed when loading a new scene.
 
-```csharp
-protected bool SetInstanceIfNull(T instance) {
-    if (_instance != null) return false;
 
-    _instance = instance;
-    if (DoNotDestroyOnLoad) DontDestroyOnLoad(_instance.gameObject);
-    Init();
-    return true;
-}
-```
-
-### SetInstance(T instance)
+### protected void `SetInstance(T instance)`
 
 Sets the Instance regardless if it was previously set or not. Similar to `SetInstanceIfNull(T instance)`, but does not check if Instance was already set. The method also calls `Init()` and if `DoNotDestroyOnLoad` is true, prevents the gameObject from being destroyed when loading a new scene.
 
-```csharp
-protected void SetInstance(T instance) {
-    _instance = instance;
-    if (DoNotDestroyOnLoad) DontDestroyOnLoad(_instance.gameObject);
-    Init();
-}
-```
-
-### OnApplicationQuit()
+### protected virtual void `OnApplicationQuit()`
 
 Sets `ApplicationQuitting` to true when the application is quitting.
-
-```csharp
-protected void OnApplicationQuit() {
-    ApplicationQuitting = true;
-}
-```
 
 ## Use Case Examples
 
