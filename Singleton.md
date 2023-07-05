@@ -11,7 +11,7 @@ The `Singleton<T>` class has an `Instance` property that provides access to the 
 
 ## Methods
 
-### protected abstract void Init();
+### protected abstract void `Init()`;
 
 The `Init` method is an abstract method, intended to be overridden by the concrete Singleton classes. The method is automatically called once during the creation of the Singleton instance.
 
@@ -19,13 +19,13 @@ This method is where one-time setup code should be placed. It's useful for any i
 
 ## Properties
 
-### public static T Instance
+### public static T `Instance`
 
 Returns the single instance of the `Singleton<T>`. If the instance has not been created yet, it will instantiate a new one and call the `Init` method before returning it. The `Instance` property is static, meaning it can be accessed without creating an object of the Singleton class.
 
 ## Example
 
-Here's an example of how to use the `Singleton<T>` class to create a `GameManager` Singleton that initializes game state:
+Here's an example of how to use the `Singleton<T>` class to create a `GameManager` Singleton that initializes the game state:
 
 ```csharp
 public class GameManager : Singleton<GameManager>
