@@ -1,4 +1,3 @@
-## Summary
 
 `Singleton<T>` is an abstract class used to implement the Singleton pattern. Singleton ensures that a class has only one instance during the application's lifecycle, providing a global point of access to this instance.
 
